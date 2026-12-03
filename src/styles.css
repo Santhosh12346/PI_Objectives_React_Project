@@ -1,0 +1,631 @@
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --header: #111827;
+
+    --text: #172033;
+    --muted: #667085;
+    --border: #e4e7ec;
+
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+
+    --amber: #d97706;
+    --amber-light: #fff7ed;
+
+    --red: #dc2626;
+    --red-light: #fff1f2;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =========================================================
+   APPLICATION
+   ========================================================= */
+
+.app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    flex: 0 0 auto;
+    background: var(--header);
+    color: white;
+    padding: 13px 22px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header-title {
+    flex: 1;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.header-title p {
+    margin: 3px 0 0;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:focus,
+a:focus {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.secondary {
+    background: #eef2ff;
+    color: #344054;
+}
+
+.danger {
+    background: var(--red-light);
+    color: #be123c;
+}
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.content {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 12px 18px;
+}
+
+/* =========================================================
+   KPI STATUS CARDS
+   ========================================================= */
+
+.kpis {
+    flex: 0 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 9px;
+
+    margin-bottom: 9px;
+}
+
+.kpi {
+    display: block;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 8px 11px;
+
+    color: var(--text);
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.kpi:hover {
+    border-color: #60a5fa;
+    background: #fafcff;
+}
+
+.kpi.active {
+    border: 2px solid var(--blue);
+    padding: 7px 10px;
+}
+
+.kpi-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.kpi-value {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.green-text {
+    color: var(--green);
+}
+
+.amber-text {
+    color: var(--amber);
+}
+
+.red-text {
+    color: var(--red);
+}
+
+.kpi-link-label {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.toolbar {
+    flex: 0 0 auto;
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 9px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+
+    padding: 7px 9px;
+
+    background: white;
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #bfdbfe;
+    border-color: #3b82f6;
+}
+
+.search {
+    flex: 1;
+}
+
+.status-filter {
+    width: 165px;
+}
+
+/* =========================================================
+   TABLE AREA
+
+   This is the key to the single-screen layout.
+   The application stays fixed at 100vh.
+   Only this section scrolls.
+   ========================================================= */
+
+.table-container {
+    flex: 1;
+    min-height: 0;
+
+    overflow: auto;
+
+    background: white;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+
+    min-width: 1050px;
+
+    border-collapse:
+        collapse;
+
+    font-size: 12px;
+}
+
+/* Sticky header */
+
+thead th {
+    position: sticky;
+    top: 0;
+
+    z-index: 5;
+
+    background: #f8fafc;
+
+    color: #475467;
+
+    text-align: left;
+
+    padding: 8px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+}
+
+tbody td {
+    padding: 7px 8px;
+
+    border-bottom:
+        1px solid #f0f1f3;
+
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Highlight navigation target */
+
+tbody tr.objective-highlight {
+    background: #eff6ff;
+
+    outline:
+        2px solid
+        #60a5fa;
+
+    outline-offset: -2px;
+}
+
+/* =========================================================
+   OBJECTIVE LINK
+   ========================================================= */
+
+.objective-link {
+    color: var(--blue);
+
+    font-weight: 700;
+
+    text-decoration:
+        underline;
+
+    cursor: pointer;
+}
+
+.objective-name {
+    display: block;
+
+    margin-top: 2px;
+
+    max-width: 310px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.status {
+    display: inline-block;
+
+    border-radius: 20px;
+
+    padding: 3px 8px;
+
+    color: white;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.green {
+    background: var(--green);
+}
+
+.amber {
+    background: var(--amber);
+}
+
+.red {
+    background: var(--red);
+}
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+
+.progress-wrapper {
+    white-space: nowrap;
+}
+
+.progress-bar {
+    display: inline-block;
+
+    width: 70px;
+    height: 6px;
+
+    margin-right: 5px;
+
+    background: #e5e7eb;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    vertical-align: middle;
+}
+
+.progress-value {
+    height: 100%;
+
+    background: var(--blue);
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions button {
+    padding: 5px 8px;
+
+    font-size: 11px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    flex: 0 0 auto;
+
+    display: flex;
+    justify-content:
+        space-between;
+
+    margin-top: 6px;
+
+    font-size: 11px;
+
+    color: var(--muted);
+}
+
+/* =========================================================
+   DIALOG
+   ========================================================= */
+
+dialog {
+    width: min(650px, 94%);
+
+    border: 0;
+    border-radius: 12px;
+
+    padding: 0;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.30);
+}
+
+dialog::backdrop {
+    background:
+        rgba(17,24,39,.65);
+}
+
+.modal {
+    padding: 20px;
+}
+
+.modal h2 {
+    margin: 0 0 15px;
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 11px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.full {
+    grid-column:
+        1 / -1;
+}
+
+.modal-actions {
+    display: flex;
+
+    justify-content:
+        flex-end;
+
+    gap: 8px;
+
+    margin-top: 16px;
+}
+
+/* =========================================================
+   OBJECTIVE DETAIL
+   ========================================================= */
+
+.detail-status {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.detail-stat {
+    background: #f8fafc;
+
+    padding: 9px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+.detail-label {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    margin-bottom: 3px;
+}
+
+.detail-box {
+    padding: 10px;
+
+    border-radius: 7px;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.detail-update {
+    background: var(--green-light);
+}
+
+.detail-risk {
+    background: var(--amber-light);
+}
+
+.detail-next {
+    background: var(--blue-light);
+}
+
+/* =========================================================
+   NO RESULTS
+   ========================================================= */
+
+.no-results {
+    text-align: center;
+
+    padding: 30px;
+
+    color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width: 800px) {
+
+    .kpis {
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+    .header-title p {
+        display: none;
+    }
+
+    .form-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+    .full {
+        grid-column: 1;
+    }
+
+    .detail-status {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+
+.banner{flex:0 0 auto;margin-bottom:9px;padding:7px 11px;border-radius:7px;font-size:12px;background:var(--amber-light);color:#92400e;border:1px solid #fed7aa}
+.readonly .write-only{display:none !important}
+.form-error{color:var(--red);font-size:12px;margin-top:8px;min-height:16px}
+
+/* ---- React version additions ---- */
+.kpi{font:inherit}
+button.kpi{text-align:left;width:100%}
+.dialog-text{margin:0 0 4px;font-size:13px}
