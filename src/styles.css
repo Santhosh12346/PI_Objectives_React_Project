@@ -629,3 +629,21 @@ dialog::backdrop {
 .kpi{font:inherit}
 button.kpi{text-align:left;width:100%}
 .dialog-text{margin:0 0 4px;font-size:13px}
+
+/* ---- History ---- */
+dialog { max-height: 92vh; overflow: auto; }
+.history { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+.history h3 { margin: 0 0 8px; font-size: 14px; }
+.history-count { margin-left: 6px; color: var(--muted); font-weight: 400; font-size: 12px; }
+.history-note { color: var(--muted); font-size: 12px; margin: 0; }
+.history-change { background: var(--blue-light); border-radius: 7px; padding: 8px 10px; font-size: 12px; line-height: 1.6; margin-bottom: 8px; }
+.trend { width: 100%; height: auto; margin-bottom: 6px; }
+.history-list { display: flex; flex-direction: column; gap: 8px; }
+.history-entry { border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; font-size: 12px; }
+.history-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 4px; }
+.history-conf { color: var(--muted); margin-left: auto; }
+.history-text { line-height: 1.5; margin-top: 2px; }
+.delta.up { color: var(--green); }
+.delta.down { color: var(--red); }
+.history-check { display: flex; gap: 8px; align-items: center; font-size: 12px; margin-top: 10px; }
+.history-check input { width: auto; }

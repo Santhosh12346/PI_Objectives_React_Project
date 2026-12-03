@@ -46,6 +46,12 @@ A website anyone can open with a link, no Claude account needed.
 - Changes show for everyone; open pages refresh about once a minute.
 - The data is in the "Objectives" tab of your Google Sheet. You can fix or bulk-add rows there too (keep the column headers and give each row a unique value in the `key` column, for example 1, 2, 3).
 
+## Update history
+Every time someone saves an update, a snapshot (date, status, progress, accomplishments, risks, next steps) is added to the **History** tab of your Google Sheet. Click an Objective ID to see its history: the change since the previous update, a progress trend line, and a timeline, newest first.
+- When editing, untick "Record this update in the history" to fix a typo without adding an entry.
+- Objectives created before history existed get a starting entry the first time they are updated.
+- Deleting an objective also deletes its history.
+
 ## Changing the password or the backend code later
 Edit `Code.gs` in the Apps Script editor, save, then **Deploy > Manage deployments > pencil icon > Version: New version > Deploy**. The URL stays the same. (Saving alone does not update the live web app.)
 

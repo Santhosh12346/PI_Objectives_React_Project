@@ -8,6 +8,9 @@
 const EDIT_PASSWORD = 'CHANGE-ME-PASSWORD';
 
 const SHEET_NAME = 'Objectives';
+const HISTORY_SHEET = 'History';
+const HISTORY_HEADERS = ['hid', 'key', 'id', 'date', 'status', 'progress', 'confidence',
+                         'update', 'risk', 'next'];
 const HEADERS = ['key', 'id', 'title', 'owner', 'status', 'progress', 'confidence',
                  'target', 'update', 'risk', 'next', 'updated'];
 
@@ -21,6 +24,55 @@ function getSheet_() {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+function getHistorySheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(HISTORY_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(HISTORY_SHEET);
+    sh.getRange(1, 1, sh.getMaxRows(), HISTORY_HEADERS.length).setNumberFormat('@');
+    sh.getRange(1, 1, 1, HISTORY_HEADERS.length).setValues([HISTORY_HEADERS]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// Every history row for one objective, oldest first
+function readHistory_(key) {
+  const sh = getHistorySheet_();
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const values = sh.getRange(2, 1, last - 1, HISTORY_HEADERS.length).getValues();
+  return values
+    .filter(function (row) { return row[1] === key; })
+    .map(function (row) {
+      const o = {};
+      HISTORY_HEADERS.forEach(function (h, i) { o[h] = row[i]; });
+      o.progress = Number(o.progress) || 0;
+      return o;
+    })
+    .sort(function (a, b) { return String(a.date) < String(b.date) ? -1 : 1; });
+}
+
+// Add one snapshot row to the History tab
+function appendHistory_(key, o, dateIso) {
+  const sh = getHistorySheet_();
+  const next = Math.max(2, sh.getLastRow() + 1);
+  sh.getRange(next, 1, 1, HISTORY_HEADERS.length).setNumberFormat('@').setValues([[
+    Utilities.getUuid(), key, o.id, dateIso, o.status, o.progress, o.confidence,
+    o.update, o.risk, o.next
+  ]]);
+}
+
+function deleteHistory_(key) {
+  const sh = getHistorySheet_();
+  const last = sh.getLastRow();
+  if (last < 2) return;
+  const keys = sh.getRange(2, 2, last - 1, 1).getValues();
+  for (let i = keys.length - 1; i >= 0; i--) {   // bottom up so row numbers stay valid
+    if (keys[i][0] === key) sh.deleteRow(i + 2);
+  }
 }
 
 function readAll_(sh) {
@@ -64,6 +116,9 @@ function clean_(input) {
 
 // Read: returns all objectives
 function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'history') {
+    return json_({ history: readHistory_(String(e.parameter.key || '')) });
+  }
   const sh = getSheet_();
   return json_({ objectives: readAll_(sh), passwordRequired: EDIT_PASSWORD !== '' });
 }
@@ -102,11 +157,20 @@ function doPost(e) {
         let rowNo = -1;
         for (let i = 0; i < keys.length; i++) { if (keys[i][0] === key) { rowNo = i + 2; break; } }
         sh.getRange(rowNo, 1, 1, HEADERS.length).setValues([rowValues(key)]);
+        if (req.recordHistory !== false) {
+          // First recorded update of an older objective: keep what it looked like before as the starting point
+          if (readHistory_(key).length === 0) {
+            const before = all[idx];
+            appendHistory_(key, before, before.updated || new Date().toISOString());
+          }
+          appendHistory_(key, o, new Date().toISOString());
+        }
         return json_({ key: key });
       }
       const newKey = Utilities.getUuid();
       const next = Math.max(2, sh.getLastRow() + 1);
       sh.getRange(next, 1, 1, HEADERS.length).setNumberFormat('@').setValues([rowValues(newKey)]);
+      appendHistory_(newKey, o, new Date().toISOString());
       return json_({ key: newKey });
     }
 
@@ -116,6 +180,7 @@ function doPost(e) {
       for (let i = 0; i < keys.length; i++) {
         if (keys[i][0] === req.key) { sh.deleteRow(i + 2); break; }
       }
+      deleteHistory_(req.key);
       return json_({ ok: true });
     }
 

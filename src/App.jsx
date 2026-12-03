@@ -80,9 +80,9 @@ export default function App() {
     return true;
   }
 
-  async function handleSave(objective) {
+  async function handleSave(objective, recordHistory = true) {
     try {
-      const key = await saveObjective(objective, password);
+      const key = await saveObjective(objective, password, recordHistory);
       setEditor(null);
       setQuery("");
       setFilter("");

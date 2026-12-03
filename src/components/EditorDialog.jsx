@@ -25,6 +25,7 @@ function Form({ objective, objectives, onSave, onClose }) {
   }));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [recordHistory, setRecordHistory] = useState(true);
 
   const set = (name) => (e) => setF((prev) => ({ ...prev, [name]: e.target.value }));
 
@@ -45,7 +46,7 @@ function Form({ objective, objectives, onSave, onClose }) {
         title: f.title.trim(),
         target: f.target.trim(),
         progress: Math.max(0, Math.min(100, Number(f.progress) || 0)),
-      });
+      }, recordHistory);
     } catch (err) {
       setError(err.message);
       setSaving(false);
@@ -106,6 +107,12 @@ function Form({ objective, objectives, onSave, onClose }) {
             <textarea id="f-next" rows="2" value={f.next} onChange={set("next")} />
           </div>
         </div>
+        {objective && (
+          <label className="history-check">
+            <input type="checkbox" checked={recordHistory} onChange={(e) => setRecordHistory(e.target.checked)} />
+            Record this update in the history (untick only to fix a typo)
+          </label>
+        )}
         <div className="form-error">{error}</div>
         <div className="modal-actions">
           <button type="button" className="secondary" onClick={onClose}>Cancel</button>

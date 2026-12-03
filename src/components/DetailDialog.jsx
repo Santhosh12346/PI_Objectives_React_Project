@@ -1,5 +1,6 @@
 import Modal from "./Modal.jsx";
 import StatusBadge from "./StatusBadge.jsx";
+import HistoryPanel from "./HistoryPanel.jsx";
 
 export default function DetailDialog({ objective, canWrite, onClose, onUpdate }) {
   return (
@@ -37,6 +38,7 @@ export default function DetailDialog({ objective, canWrite, onClose, onUpdate })
             <strong>Next Steps</strong><br />
             {objective.next || "No next steps recorded."}
           </div>
+          <HistoryPanel objectiveKey={objective.key} current={objective} />
           <div className="modal-actions">
             <button type="button" className="secondary" onClick={onClose}>Close</button>
             {canWrite && (
